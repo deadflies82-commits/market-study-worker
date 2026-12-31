@@ -1,0 +1,106 @@
+{
+  "seen_sigs": [
+    "31YDpzPBHXUvUAAUaMQDE17hv3bLZ4SF7Ha7ube8Wms4CHpSn7a2LXyfytZHmqgYBYYHMBzc3FWHfQJDuPVav5K5",
+    "rdZ6i4XTUxi4ieX8ZVYhYKpvEwwpvpGSnyzYc6A44nLCcDJCyt9rdvSgdHfPyybA5FUXHZSeiguZ6RSohML68t7",
+    "xopKRCKQEuaTZ9QxtELiofNkRX788auHWzUPFTVWzhJbFoTgp97K4T8qPQjkUgCYH6xfCpeQSXo8dqavhES4kwV",
+    "43scJB4kaKEfXEqm76ERkXWwvMdtHpgZynf8ZSP8n6p1SgQqWirwaqXxQ2E7iki91Yy7gky6Pmo8DwnJJumGLeNi",
+    "53rvPEs98MkqeTec7HQj9vv5WozJn9YPHAbJTjYYot9i1qFs78etTmZQnCAvEiAWPBXNYbg7Xmx4vUm8VfU68ezU",
+    "gc7rcjqbAhqr6WSWk1S8qxgYEMUnBmTwbQfxan6AQKdZQsCu6fmqtNqncnftaindaNF5LHUysfhqsdN66xFxvur",
+    "RxG5PuhQ4FeppHaJjgAbnuJsok8Z8MiCh71DhLiSvRtoSMcxdV1U2swyzswYHz4hNs5NApk4e7VJsXAVJM1nStg",
+    "661r2EyjcZqJYTd6cgu61g9M2roskvLjFT8UdoThKyRquk9t7uHs2qhzjMs8tFQoRga4XksW9o9rjPAgzdWnPTsn",
+    "4geCiSQbMjngTBmTbGCxEcoMuMGzMpVGYHPMkKbPeJNPu9BFXvubQyqjDfj1RXyJPfpkUuo9vKvm65DykgeU68Yo",
+    "3Ei9kjAHaAtsnTq97oBuKJP4Dt1abjsxyJvJRw5sRHEyG9MHbAX2fLy8vsgNDLnJDqGxGz8uzJChDu53bav9Swjf",
+    "Ch7q2NmDchLKnrUBH4J2w9B7Fs9o4mqu5CHNizVMyE8GLP2Z165DbfY6hXyNNPnaRrSY1fz17JViXpmihcDaonT",
+    "5bFtECCFDLaJ59MhM2XQp5DAEkMExeVpXKWmAywZTYZK41Spes4pvjgRXKqv5Zz8AHTv2Tc82np1MsAr9SXxV1FA",
+    "KCcobbPCiZH82zT8fvekgZoaBNUmq7qxNzQViZ63AmnjwQmioWm3c8c7aPc5unw12sZfVPiRs5GFJwPbmbKtQ33",
+    "67WE7DPXPMcPZKAUBfCrQRTdtHsxGbAZf5q6E7QjhFGR8T9E7pEEcuC5mL7kyzjaVM1WTEHVC7sMTGtttfLtE4oM",
+    "5pghcdFTfcHNAWqSsajm486WEAonHkxwbrLFrKnMpoE2wPh4EGtyKDEjGbDk98MYNDBiDK2Sx42kszqurEVLZJYm",
+    "NfRJbhTrAQxCr7y1zfN4sqEY5cHN7q9ooHsEaX2eKbnUr9afHuD2PNWvdESnCnXo12WKxji6GutuQoH11LAFncj",
+    "MeiZaEVMVjARGNJNDYz9VubL71Sj7mu6wCLfkPk5BCY5B68NgxzPHVvx3gXsJczizf8DRtR9vaBhWqdCtpNzMVG",
+    "Uh9FjUwnYhuQ8XHd6MWxDLSi6n2BaCWyQGmcQrgxGZm8kze2CnzdpKAYFyi7wBkPUkxqhwwQs6kEPk8kGMnV8mi"
+  ],
+  "source": "kolscan:30d_requested(page_tf=1d)",
+  "updated_at": 1798743616,
+  "wallets": [
+    {
+      "address": "5YRgrP3mjGzrzirYYN5HAQH19cTYREYwGxW6XRJQUzij",
+      "label": ">",
+      "losses": null,
+      "pnl_sol": "",
+      "reported_tf_days": 1,
+      "wins": null
+    },
+    {
+      "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+      "label": ">",
+      "losses": null,
+      "pnl_sol": "",
+      "reported_tf_days": 1,
+      "wins": null
+    },
+    {
+      "address": "DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt",
+      "label": ">",
+      "losses": null,
+      "pnl_sol": "",
+      "reported_tf_days": 1,
+      "wins": null
+    },
+    {
+      "address": "ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT",
+      "label": ">",
+      "losses": null,
+      "pnl_sol": "",
+      "reported_tf_days": 1,
+      "wins": null
+    },
+    {
+      "address": "GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65",
+      "label": ">",
+      "losses": null,
+      "pnl_sol": "",
+      "reported_tf_days": 1,
+      "wins": null
+    },
+    {
+      "address": "CXnf4Tt7qFz3KZNwn3Yve5MKaRyxGoAy2eDX3QT8e99m",
+      "label": ">",
+      "losses": null,
+      "pnl_sol": "",
+      "reported_tf_days": 1,
+      "wins": null
+    },
+    {
+      "address": "CAPn1yH4oSywsxGU456jfgTrSSUidf9jgeAnHceNUJdw",
+      "label": ">",
+      "losses": null,
+      "pnl_sol": "",
+      "reported_tf_days": 1,
+      "wins": null
+    },
+    {
+      "address": "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi",
+      "label": ">",
+      "losses": null,
+      "pnl_sol": "",
+      "reported_tf_days": 1,
+      "wins": null
+    },
+    {
+      "address": "ApRnQN2HkbCn7W2WWiT2FEKvuKJp9LugRyAE1a9Hdz1",
+      "label": ">",
+      "losses": null,
+      "pnl_sol": "",
+      "reported_tf_days": 1,
+      "wins": null
+    },
+    {
+      "address": "G4q7d1fckiQ4uXxtQpEfgddzBVrXs28yr7VEP2xdRi4p",
+      "label": ">",
+      "losses": null,
+      "pnl_sol": "",
+      "reported_tf_days": 1,
+      "wins": null
+    }
+  ]
+}
