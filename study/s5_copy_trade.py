@@ -1,35 +1,32 @@
-"""Study 5: Copy-Trade Study (Top-10 Solana wallets via Kolscan public leaderboard + Solana public RPC).
-
-Note on data limits:
-- GMGN and Solscan return Cloudflare 403 to headless HTTP; Birdeye requires a paid API key.
-- Kolscan public leaderboard (kolscan.io/leaderboard) serves top Solana wallets in public HTML.
-- Wallet buy detection uses Solana public mainnet RPC (api.mainnet-beta.solana.com) getSignaturesForAddress + getTransaction.
-- Simulated copy entry models a 1-5 minute delay (using 3-minute midpoint / DexScreener price at detection).
-"""
+"""Study 5: Copy-Trade Study (Top-10 Solana wallets via Kolscan public leaderboard + Solana public RPC)."""
 import os
 import re
 import time
-from .common import http_text, http_json, make_signal, load_json, save_json, utc_now
+import requests
+from .common import http_json, make_signal, load_json, save_json, utc_now
 from .solana_lib import DexScreener
 
 SOL_RPC = "https://api.mainnet-beta.solana.com"
 IGNORE_MINTS = {
-    "So11111111111111111111111111111111111111112",   # WSOL
-    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", # USDC
-    "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", # USDT
+    "So11111111111111111111111111111111111111112",
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
 }
 
-
 def fetch_top_wallets(limit: int = 10) -> tuple[list[dict], str]:
-    """Fetch top Solana wallets from Kolscan public leaderboard."""
+    hdrs = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"}
     for url, tf_label in [
         ("https://kolscan.io/leaderboard?timeframe=30", "30d_requested"),
         ("https://kolscan.io/leaderboard", "default"),
     ]:
-        html = http_text(url, timeout=15, tries=2)
-        if not html:
+        try:
+            r = requests.get(url, headers=hdrs, timeout=15)
+            if r.status_code != 200:
+                continue
+            html = r.text
+        except Exception:
             continue
-        pattern = re.compile(r'href="/account/([1-9A-HJ-NP-Za-km-z]{32,44})?timeframe=(\d+)"([\s\S]{0,900})')
+        pattern = re.compile(r'href="/account/([1-9A-HJ-NP-Za-km-z]{32,44})\?timeframe=(\d+)"([\s\S]{0,900})')
         wallets = []
         seen = set()
         for m in pattern.finditer(html):
@@ -57,15 +54,12 @@ def fetch_top_wallets(limit: int = 10) -> tuple[list[dict], str]:
             return wallets, f"kolscan:{tf_label}(page_tf={wallets[0]['reported_tf_days']}d)"
     return [], "unavailable"
 
-
 def rpc_call(method: str, params: list):
     return http_json(SOL_RPC, timeout=12, tries=2, post_data={
         "jsonrpc": "2.0", "id": 1, "method": method, "params": params
     })
 
-
 def detect_recent_buys(wallet_addr: str, seen_sigs: set, max_sigs: int = 4) -> list[dict]:
-    """Detect SPL token buys from recent confirmed transactions on Solana public RPC."""
     res = rpc_call("getSignaturesForAddress", [wallet_addr, {"limit": max_sigs}])
     if not res or "result" not in res:
         return []
@@ -77,7 +71,6 @@ def detect_recent_buys(wallet_addr: str, seen_sigs: set, max_sigs: int = 4) -> l
         if not sig or sig in seen_sigs or item.get("err") is not None:
             continue
         seen_sigs.add(sig)
-        # Only care about buys within last 2 hours so 1-5m delay simulation is fresh
         if bt and (now - bt) > 7200:
             continue
         time.sleep(0.35)
@@ -107,25 +100,20 @@ def detect_recent_buys(wallet_addr: str, seen_sigs: set, max_sigs: int = 4) -> l
                     break
     return buys
 
-
 def run_study(state_dir: str, max_wallets: int = 8) -> tuple[list[dict], dict]:
     state_path = os.path.join(state_dir, "copy_trade_state.json")
     state = load_json(state_path, {"wallets": [], "seen_sigs": [], "source": "", "updated_at": 0})
     now = utc_now()
-
-    # Refresh leaderboard every 6 hours
     if not state.get("wallets") or (now - int(state.get("updated_at", 0))) > 6 * 3600:
         wallets, src = fetch_top_wallets(limit=10)
         if wallets:
             state["wallets"] = wallets
             state["source"] = src
             state["updated_at"] = now
-
     wallets = state.get("wallets") or []
     seen_sigs = set(state.get("seen_sigs") or [])
     raw_buys = []
     rpc_ok = 0
-
     for w in wallets[:max_wallets]:
         buys = detect_recent_buys(w["address"], seen_sigs, max_sigs=3)
         if buys is not None:
@@ -134,11 +122,8 @@ def run_study(state_dir: str, max_wallets: int = 8) -> tuple[list[dict], dict]:
             b["wallet_label"] = w.get("label", "")
             raw_buys.append(b)
         time.sleep(0.4)
-
-    # Cap stored seen_sigs to last 500
     state["seen_sigs"] = list(seen_sigs)[-500:]
     save_json(state_path, state)
-
     signals = []
     if raw_buys:
         dex = DexScreener()
@@ -168,7 +153,6 @@ def run_study(state_dir: str, max_wallets: int = 8) -> tuple[list[dict], dict]:
                 "S5_Copy_Trade", "Solana_Top10_Copy_1to5m", "solana", sym, b["mint"],
                 b["block_time"], px, px * 0.80, 0.20, round(liq / 10000.0, 2), meta
             ))
-
     return signals, {
         "wallets_tracked": len(wallets),
         "source": state.get("source", "none"),
