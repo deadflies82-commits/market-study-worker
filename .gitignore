@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.cache/
+results_out/
+*.log
+.env

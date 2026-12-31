@@ -1,0 +1,66 @@
+name: Fast New-Launch & Copy-Trade Scan
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: results-branch
+  cancel-in-progress: false
+
+jobs:
+  fast-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Prepare results branch workspace
+        run: |
+          if git ls-remote --exit-code --heads origin results >/dev/null 2>&1; then
+            git fetch origin results
+            git worktree add results_out origin/results
+            cd results_out && git checkout -B results origin/results
+          else
+            git worktree add --orphan -b results results_out
+          fi
+
+      - name: Run fast scan
+        run: python -m study.run_worker --mode fast --out-dir results_out
+
+      - name: Commit and push results
+        working-directory: results_out
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(results): fast scan $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push origin results
+          else
+            echo "No result changes to commit."
+          fi
