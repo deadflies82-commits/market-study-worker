@@ -5,15 +5,15 @@
       "rug_passed": 2
     },
     "S5_Copy_Trade": {
-      "buys_detected": 0,
+      "buys_detected": 2,
       "rpc_checked": 8,
       "signals_logged": 0,
       "source": "kolscan:30d_requested(page_tf=1d)",
       "wallets_tracked": 10
     },
-    "new_signals_appended": 0
+    "new_signals_appended": 1
   },
   "mode": "fast",
-  "ts_iso": "2027-01-01 00:16:11 UTC",
-  "ts_utc": 1798762571
+  "ts_iso": "2027-01-01 07:27:53 UTC",
+  "ts_utc": 1798788473
 }
