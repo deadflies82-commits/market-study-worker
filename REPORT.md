@@ -1,7 +1,7 @@
 # Market Study Worker — Forward Research Report
 
-**Last Updated:** 2027-01-01 08:00:42 UTC  
-**Total Forward Signals Logged:** 23  
+**Last Updated:** 2027-01-01 15:58:44 UTC  
+**Total Forward Signals Logged:** 25  
 **Total Scored Forward Outcomes (>=24h):** 0  
 **Fee Model:** Kraken 0.8%/side (1.6% RT), Solana DEX 1.5%/side (3.0% RT). All returns below are **net of fees**.
 
@@ -11,7 +11,7 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | `S1_Kraken_R5c` (Kraken R5c / R5a / R3 Multi-Timeframe Observer) | 0 | 0 | — | — | — | 0 | — | waiting |
 | `S2_Solana_SweepBOS` (Solana Sweep -> Reclaim -> BOS (5m)) | 0 | 0 | — | — | — | 0 | — | waiting |
-| `S3_New_Launches` (New Coin Launches (Solana RugCheck + Kraken New Listings)) | 4 | 0 | — | — | — | 0 | — | collecting |
+| `S3_New_Launches` (New Coin Launches (Solana RugCheck + Kraken New Listings)) | 6 | 0 | — | — | — | 0 | — | collecting |
 | `S4_Top_Movers` (Top-Mover Momentum (Kraken & Solana: Immediate vs Pullback)) | 19 | 0 | — | — | — | 0 | — | collecting |
 | `S5_Copy_Trade` (Solana Top-10 Wallet Copy-Trade (1-5m Delay)) | 0 | 0 | — | — | — | 0 | — | waiting |
 | `S6_TV_Indicators_Approx` (TradingView Indicators Approx (Trend VP + Smart Liquidity Zones)) | 0 | 0 | — | — | — | 0 | — | waiting |
@@ -22,17 +22,10 @@
 
 ## Latest Worker Run Telemetry
 
-- Mode: `hourly` at `2027-01-01 08:00:42 UTC`
-- `S1_Kraken_R5c`: `{'pairs_scanned': 60, 'signals': 0}`
-- `S2_Solana_SweepBOS`: `{'candidates': 29, 'checked': 15, 'gecko_ohlcv_ok': 5, 'signals': 0}`
-- `S3_Kraken_New`: `{'known_pairs': 587, 'new_listings': 0}`
-- `S3_Solana_Launches`: `{'fresh_liq20k': 1, 'rug_passed': 1}`
-- `S4_Top_Movers`: `{'kraken_gainers': 4, 'kraken_pullbacks': 1, 'solana_gainers': 1, 'solana_pullbacks': 0}`
+- Mode: `fast` at `2027-01-01 15:58:44 UTC`
+- `S3_Solana_Launches`: `{'fresh_liq20k': 2, 'rug_passed': 2}`
 - `S5_Copy_Trade`: `{'buys_detected': 0, 'rpc_checked': 8, 'signals_logged': 0, 'source': 'kolscan:30d_requested(page_tf=1d)', 'wallets_tracked': 10}`
-- `S6_TV_Indicators_Approx`: `{'pairs_scanned': 60, 'signals': 0}`
-- `Scorer`: `{'scored_updated': 0, 'total_outcomes': 0}`
-- `kraken_universe`: `{'all_online_usd': 587, 'eligible_dv50k': 176}`
-- `new_signals_appended`: `6`
+- `new_signals_appended`: `2`
 
 ## Notes & Known Approximations
 
