@@ -5,23 +5,23 @@
       "signals": 0
     },
     "S2_Solana_SweepBOS": {
-      "candidates": 33,
+      "candidates": 27,
       "checked": 15,
       "gecko_ohlcv_ok": 5,
       "signals": 0
     },
     "S3_Kraken_New": {
-      "baseline_initialized": 587,
+      "known_pairs": 587,
       "new_listings": 0
     },
     "S3_Solana_Launches": {
-      "fresh_liq20k": 3,
-      "rug_passed": 3
+      "fresh_liq20k": 1,
+      "rug_passed": 1
     },
     "S4_Top_Movers": {
-      "kraken_gainers": 5,
+      "kraken_gainers": 2,
       "kraken_pullbacks": 0,
-      "solana_gainers": 5,
+      "solana_gainers": 1,
       "solana_pullbacks": 0
     },
     "S5_Copy_Trade": {
@@ -41,11 +41,11 @@
     },
     "kraken_universe": {
       "all_online_usd": 587,
-      "eligible_dv50k": 181
+      "eligible_dv50k": 184
     },
-    "new_signals_appended": 13
+    "new_signals_appended": 3
   },
   "mode": "hourly",
-  "ts_iso": "2026-12-31 19:02:04 UTC",
-  "ts_utc": 1798743724
+  "ts_iso": "2027-01-01 00:12:57 UTC",
+  "ts_utc": 1798762377
 }

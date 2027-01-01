@@ -1,7 +1,7 @@
 # Market Study Worker — Forward Research Report
 
-**Last Updated:** 2026-12-31 19:02:04 UTC  
-**Total Forward Signals Logged:** 13  
+**Last Updated:** 2027-01-01 00:12:57 UTC  
+**Total Forward Signals Logged:** 16  
 **Total Scored Forward Outcomes (>=24h):** 0  
 **Fee Model:** Kraken 0.8%/side (1.6% RT), Solana DEX 1.5%/side (3.0% RT). All returns below are **net of fees**.
 
@@ -12,7 +12,7 @@
 | `S1_Kraken_R5c` (Kraken R5c / R5a / R3 Multi-Timeframe Observer) | 0 | 0 | — | — | — | 0 | — | waiting |
 | `S2_Solana_SweepBOS` (Solana Sweep -> Reclaim -> BOS (5m)) | 0 | 0 | — | — | — | 0 | — | waiting |
 | `S3_New_Launches` (New Coin Launches (Solana RugCheck + Kraken New Listings)) | 3 | 0 | — | — | — | 0 | — | collecting |
-| `S4_Top_Movers` (Top-Mover Momentum (Kraken & Solana: Immediate vs Pullback)) | 10 | 0 | — | — | — | 0 | — | collecting |
+| `S4_Top_Movers` (Top-Mover Momentum (Kraken & Solana: Immediate vs Pullback)) | 13 | 0 | — | — | — | 0 | — | collecting |
 | `S5_Copy_Trade` (Solana Top-10 Wallet Copy-Trade (1-5m Delay)) | 0 | 0 | — | — | — | 0 | — | waiting |
 | `S6_TV_Indicators_Approx` (TradingView Indicators Approx (Trend VP + Smart Liquidity Zones)) | 0 | 0 | — | — | — | 0 | — | waiting |
 
@@ -22,17 +22,17 @@
 
 ## Latest Worker Run Telemetry
 
-- Mode: `hourly` at `2026-12-31 19:02:04 UTC`
+- Mode: `hourly` at `2027-01-01 00:12:57 UTC`
 - `S1_Kraken_R5c`: `{'pairs_scanned': 60, 'signals': 0}`
-- `S2_Solana_SweepBOS`: `{'candidates': 33, 'checked': 15, 'gecko_ohlcv_ok': 5, 'signals': 0}`
-- `S3_Kraken_New`: `{'baseline_initialized': 587, 'new_listings': 0}`
-- `S3_Solana_Launches`: `{'fresh_liq20k': 3, 'rug_passed': 3}`
-- `S4_Top_Movers`: `{'kraken_gainers': 5, 'kraken_pullbacks': 0, 'solana_gainers': 5, 'solana_pullbacks': 0}`
+- `S2_Solana_SweepBOS`: `{'candidates': 27, 'checked': 15, 'gecko_ohlcv_ok': 5, 'signals': 0}`
+- `S3_Kraken_New`: `{'known_pairs': 587, 'new_listings': 0}`
+- `S3_Solana_Launches`: `{'fresh_liq20k': 1, 'rug_passed': 1}`
+- `S4_Top_Movers`: `{'kraken_gainers': 2, 'kraken_pullbacks': 0, 'solana_gainers': 1, 'solana_pullbacks': 0}`
 - `S5_Copy_Trade`: `{'buys_detected': 0, 'rpc_checked': 8, 'signals_logged': 0, 'source': 'kolscan:30d_requested(page_tf=1d)', 'wallets_tracked': 10}`
 - `S6_TV_Indicators_Approx`: `{'pairs_scanned': 60, 'signals': 0}`
 - `Scorer`: `{'scored_updated': 0, 'total_outcomes': 0}`
-- `kraken_universe`: `{'all_online_usd': 587, 'eligible_dv50k': 181}`
-- `new_signals_appended`: `13`
+- `kraken_universe`: `{'all_online_usd': 587, 'eligible_dv50k': 184}`
+- `new_signals_appended`: `3`
 
 ## Notes & Known Approximations
 
