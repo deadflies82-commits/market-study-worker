@@ -1,6 +1,6 @@
 # Market Study Worker — Forward Research Report
 
-**Last Updated:** 2027-01-02 03:18:03 UTC  
+**Last Updated:** 2027-01-02 09:37:51 UTC  
 **Total Forward Signals Logged:** 48  
 **Total Scored Forward Outcomes (>=24h):** 16  
 **Fee Model:** Kraken 0.8%/side (1.6% RT), Solana DEX 1.5%/side (3.0% RT). All returns below are **net of fees**.
@@ -30,17 +30,10 @@
 
 ## Latest Worker Run Telemetry
 
-- Mode: `hourly` at `2027-01-02 03:18:03 UTC`
-- `S1_Kraken_R5c`: `{'pairs_scanned': 60, 'signals': 0}`
-- `S2_Solana_SweepBOS`: `{'candidates': 19, 'checked': 15, 'gecko_ohlcv_ok': 7, 'signals': 0}`
-- `S3_Kraken_New`: `{'known_pairs': 587, 'new_listings': 0}`
-- `S3_Solana_Launches`: `{'fresh_liq20k': 2, 'rug_passed': 1}`
-- `S4_Top_Movers`: `{'kraken_gainers': 1, 'kraken_pullbacks': 0, 'solana_gainers': 3, 'solana_pullbacks': 0}`
-- `S5_Copy_Trade`: `{'buys_detected': 0, 'rpc_checked': 8, 'signals_logged': 0, 'source': 'kolscan:30d_requested(page_tf=1d)', 'wallets_tracked': 10}`
-- `S6_TV_Indicators_Approx`: `{'pairs_scanned': 60, 'signals': 0}`
-- `Scorer`: `{'scored_updated': 16, 'total_outcomes': 16}`
-- `kraken_universe`: `{'all_online_usd': 587, 'eligible_dv50k': 169}`
-- `new_signals_appended`: `5`
+- Mode: `fast` at `2027-01-02 09:37:51 UTC`
+- `S3_Solana_Launches`: `{'fresh_liq20k': 1, 'rug_passed': 0}`
+- `S5_Copy_Trade`: `{'buys_detected': 1, 'rpc_checked': 8, 'signals_logged': 0, 'source': 'kolscan:30d_requested(page_tf=1d)', 'wallets_tracked': 10}`
+- `new_signals_appended`: `0`
 
 ## Notes & Known Approximations
 
